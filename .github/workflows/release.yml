@@ -1,0 +1,75 @@
+name: Build and publish PrikolCraft
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Create item textures
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          textures = {
+              "src/main/resources/assets/prikolcraft/textures/item/field_ration.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwUlEQVR4nGNgGGjAiE3QXE36PyGNJ289ZWRgYGBgwaZxcYcPXKx1wl6G6gJnFM2xFVswXYDLVg0JToYbL74T54LuTGMMhXPXX8MQL51+Fs5mQtdgYGeFzSE45VjQBS4cOsaw6PA7OJ9VRAKJfwzDAAwXwEDHlMkMfnfeM/jdec/QMWUyTlfhNOCYRwxWNtEGWO1YgpWNDjDCAAYqcnIZGFQEGRgYGBg25eSSZkCcrRCcPXf9NYbkQC2cBlCckAYeAABokT1z/EBx9QAAAABJRU5ErkJggg==",
+              "src/main/resources/assets/prikolcraft/textures/item/joke_jar.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkUlEQVR4nGNgGGjAiE0wxkn7PzbxJfuuYqhnoroLDJxisNoOAxf2LUHRw4JN0fm9ixmOvHmPIZ4bnochhtULR968Z7AREcTnEPwG2IgIYnUB0QbAQIKFEwqNDWANg59HnBlMGRgYri4QYmC4EQKnGRikSHMBAwMDw8bO13jlCRrgXy5KmQGEANYwsKjH9OvgBQADsCFXLjMQdgAAAABJRU5ErkJggg=="
+          }
+          for filename, encoded in textures.items():
+              path = Path(filename)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(base64.b64decode(encoded))
+          PY
+
+      - name: Build mod
+        run: gradle --no-daemon clean build
+
+      - name: Prepare release file
+        shell: bash
+        run: |
+          test -f build/libs/prikolcraft-1.2.0.jar
+          cp build/libs/prikolcraft-1.2.0.jar PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+          ls -lh PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+
+      - name: Save build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrikolCraft-1.2.0-MC1.21.1-Fabric
+          path: PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.0
+          name: PrikolCraft 1.2.0 — Minecraft 1.21.1 (Fabric)
+          target_commitish: main
+          files: PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+          overwrite_files: true
+          make_latest: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
