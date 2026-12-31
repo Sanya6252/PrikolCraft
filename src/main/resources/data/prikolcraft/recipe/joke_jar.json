@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "minecraft:glass_bottle"},
+    {"item": "minecraft:paper"},
+    {"item": "minecraft:gold_nugget"}
+  ],
+  "result": {
+    "id": "prikolcraft:joke_jar",
+    "count": 1
+  }
+}
