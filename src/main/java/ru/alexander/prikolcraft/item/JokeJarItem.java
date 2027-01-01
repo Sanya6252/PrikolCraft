@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.server.network.ServerPlayerEntity;
+import ru.alexander.prikolcraft.PrikolAnimations;
 import ru.alexander.prikolcraft.PrikolSounds;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -29,6 +30,9 @@ public final class JokeJarItem extends Item {
         ItemStack stack = user.getStackInHand(hand);
 
         if (!world.isClient && world instanceof ServerWorld serverWorld) {
+            if (user instanceof ServerPlayerEntity player) {
+                PrikolAnimations.startJar(player);
+            }
             int result = world.getRandom().nextInt(6);
             switch (result) {
                 case 0 -> {
