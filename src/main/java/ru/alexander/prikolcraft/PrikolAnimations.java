@@ -33,22 +33,22 @@ public final class PrikolAnimations {
     }
 
     public static void startParty(ServerPlayerEntity player) {
-        ACTIVE.add(new Animation(player.getServerWorld(), player.getX(),
+        ACTIVE.add(new Animation(player.getEntityWorld(), player.getX(),
                 player.getY() + 0.35, player.getZ(), null, Style.PARTY, 100));
     }
 
     public static void startBruh(ServerPlayerEntity player) {
-        ACTIVE.add(new Animation(player.getServerWorld(), player.getX(),
+        ACTIVE.add(new Animation(player.getEntityWorld(), player.getX(),
                 player.getY() + 0.65, player.getZ(), null, Style.BRUH, 38));
     }
 
     public static void startDuck(Entity duck) {
-        ACTIVE.add(new Animation((ServerWorld) duck.getWorld(), duck.getX(),
+        ACTIVE.add(new Animation((ServerWorld) duck.getEntityWorld(), duck.getX(),
                 duck.getY() + 0.7, duck.getZ(), duck, Style.DUCK, 100));
     }
 
     public static void startJar(ServerPlayerEntity player) {
-        ACTIVE.add(new Animation(player.getServerWorld(), player.getX(),
+        ACTIVE.add(new Animation(player.getEntityWorld(), player.getX(),
                 player.getY() + 0.7, player.getZ(), null, Style.JAR, 55));
     }
 
