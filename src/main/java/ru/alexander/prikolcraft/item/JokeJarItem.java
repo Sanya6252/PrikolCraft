@@ -16,7 +16,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.ActionResult;
 import net.minecraft.world.World;
 import net.minecraft.entity.player.PlayerEntity;
 
@@ -26,10 +26,10 @@ public final class JokeJarItem extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
 
-        if (!world.isClient && world instanceof ServerWorld serverWorld) {
+        if (!world.isClient() && world instanceof ServerWorld serverWorld) {
             if (user instanceof ServerPlayerEntity player) {
                 PrikolAnimations.startJar(player);
             }
@@ -107,7 +107,7 @@ public final class JokeJarItem extends Item {
             }
         }
 
-        user.getItemCooldownManager().set(this, 12);
-        return TypedActionResult.success(stack, world.isClient());
+        user.getItemCooldownManager().set(stack, 12);
+        return ActionResult.SUCCESS.withNewHandStack(stack);
     }
 }
