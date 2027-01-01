@@ -38,6 +38,7 @@ public final class PrikolCraft implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PrikolAnimations.initialize();
         CommandRegistrationCallback.EVENT.register(PrikolCommands::register);
         LOGGER.info("PrikolCraft загружен. Полезное + приколы!");
     }
