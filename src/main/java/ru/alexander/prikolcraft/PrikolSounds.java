@@ -21,7 +21,7 @@ public final class PrikolSounds {
                                  SoundCategory category, float volume, float pitch) {
         long seed = source.getRandom().nextLong();
 
-        for (ServerPlayerEntity listener : source.getServer().getPlayerManager().getPlayerList()) {
+        for (ServerPlayerEntity listener : source.getEntityWorld().getServer().getPlayerManager().getPlayerList()) {
             // Place the sound at each listener so vanilla distance attenuation cannot hide it.
             listener.networkHandler.sendPacket(new PlaySoundS2CPacket(
                     sound, category,
