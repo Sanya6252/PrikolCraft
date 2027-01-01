@@ -56,7 +56,7 @@ public final class PrikolCommands {
                 .then(CommandManager.literal("duck").executes(context -> {
                     ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
                     ChickenEntity chicken = EntityType.CHICKEN.spawn(
-                            player.getServerWorld(), player.getBlockPos().east(), SpawnReason.COMMAND);
+                            player.getEntityWorld(), player.getBlockPos().east(), SpawnReason.COMMAND);
                     if (chicken == null) {
                         player.sendMessage(Text.literal("Утка не загрузилась. Перезапусти реальность."), false);
                         return 0;
@@ -130,7 +130,7 @@ public final class PrikolCommands {
                     ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
                     player.sendMessage(Text.literal("§eКоординаты: §fX=" + player.getBlockX()
                             + " Y=" + player.getBlockY() + " Z=" + player.getBlockZ()), false);
-                    player.sendMessage(Text.literal("§7Измерение: " + player.getWorld().getRegistryKey().getValue()), false);
+                    player.sendMessage(Text.literal("§7Измерение: " + player.getEntityWorld().getRegistryKey().getValue()), false);
                     return 1;
                 })));
     }
