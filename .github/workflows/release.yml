@@ -49,25 +49,25 @@ jobs:
       - name: Prepare release file
         shell: bash
         run: |
-          test -f build/libs/prikolcraft-1.2.0.jar
-          cp build/libs/prikolcraft-1.2.0.jar PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
-          ls -lh PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+          test -f build/libs/prikolcraft-1.3.0.jar
+          cp build/libs/prikolcraft-1.3.0.jar PrikolCraft-1.3.0-MC1.21.1-Fabric.jar
+          ls -lh PrikolCraft-1.3.0-MC1.21.1-Fabric.jar
 
       - name: Save build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PrikolCraft-1.2.0-MC1.21.1-Fabric
-          path: PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+          name: PrikolCraft-1.3.0-MC1.21.1-Fabric
+          path: PrikolCraft-1.3.0-MC1.21.1-Fabric.jar
           if-no-files-found: error
           compression-level: 0
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: PrikolCraft 1.2.0 — Minecraft 1.21.1 (Fabric)
+          tag_name: v1.3.0
+          name: PrikolCraft 1.3.0 — Minecraft 1.21.1 (Fabric)
           target_commitish: main
-          files: PrikolCraft-1.2.0-MC1.21.1-Fabric.jar
+          files: PrikolCraft-1.3.0-MC1.21.1-Fabric.jar
           overwrite_files: true
           make_latest: true
           generate_release_notes: true
