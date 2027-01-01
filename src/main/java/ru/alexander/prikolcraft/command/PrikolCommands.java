@@ -14,6 +14,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import ru.alexander.prikolcraft.PrikolAnimations;
 import ru.alexander.prikolcraft.PrikolCraft;
 import ru.alexander.prikolcraft.PrikolSounds;
 
@@ -35,20 +36,19 @@ public final class PrikolCommands {
                     player.sendMessage(Text.literal("§dБ Р У Х 💀"), false);
                     PrikolSounds.broadcast(player, SoundEvents.ENTITY_VILLAGER_NO,
                             SoundCategory.PLAYERS, 1.0F, 0.65F);
-                    player.getServerWorld().spawnParticles(ParticleTypes.SMOKE,
-                            player.getX(), player.getY() + 1.0, player.getZ(), 14,
-                            0.35, 0.35, 0.35, 0.02);
+                    PrikolAnimations.startBruh(player);
+                    return 1;
+                }))
+                .then(CommandManager.literal("animation").executes(context -> {
+                    ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
+                    PrikolAnimations.startParty(player);
+                    player.sendMessage(Text.literal("§dАнимационное шоу запущено на 5 секунд!"), false);
                     return 1;
                 }))
                 .then(CommandManager.literal("party").executes(context -> {
                     ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
                     player.sendMessage(Text.literal("§aПОЗДРАВЛЯЕМ! Причина праздника не найдена."), false);
-                    player.getServerWorld().spawnParticles(ParticleTypes.HAPPY_VILLAGER,
-                            player.getX(), player.getY() + 1.0, player.getZ(), 65,
-                            0.9, 0.8, 0.9, 0.08);
-                    player.getServerWorld().spawnParticles(ParticleTypes.NOTE,
-                            player.getX(), player.getY() + 1.0, player.getZ(), 24,
-                            0.8, 0.7, 0.8, 0.12);
+                    PrikolAnimations.startParty(player);
                     PrikolSounds.broadcast(player, SoundEvents.BLOCK_NOTE_BLOCK_BELL,
                             SoundCategory.PLAYERS, 1.0F, 1.35F);
                     return 1;
@@ -63,6 +63,7 @@ public final class PrikolCommands {
                     }
                     chicken.setCustomName(Text.literal("УТКА.exe"));
                     chicken.setCustomNameVisible(true);
+                    PrikolAnimations.startDuck(chicken);
                     PrikolSounds.broadcast(player, SoundEvents.ENTITY_CHICKEN_AMBIENT,
                             SoundCategory.PLAYERS, 1.0F, 0.65F);
                     player.sendMessage(Text.literal("§eУТКА.exe успешно установлена в мир."), false);
@@ -138,7 +139,8 @@ public final class PrikolCommands {
         source.sendFeedback(() -> Text.literal("§6§lPrikolCraft — команды и приколы"), false);
         source.sendFeedback(() -> Text.literal("§dПРИКОЛЫ (их звуки слышат ВСЕ игроки на сервере):"), false);
         source.sendFeedback(() -> Text.literal("§f/prikol bruh §7— БРУХ, звук и дым."), false);
-        source.sendFeedback(() -> Text.literal("§f/prikol party §7— праздничный звон и конфетти."), false);
+        source.sendFeedback(() -> Text.literal("§f/prikol party §7— вращающиеся кольца, спирали и фейерверки."), false);
+        source.sendFeedback(() -> Text.literal("§f/prikol animation §7— отдельное 5-секундное анимационное шоу."), false);
         source.sendFeedback(() -> Text.literal("§f/prikol duck §7— призывает УТКУ.exe и кряканье."), false);
         source.sendFeedback(() -> Text.literal("§f/prikol jar §7— выдаёт банку случайных приколов."), false);
         source.sendFeedback(() -> Text.literal("§7ПКМ по банке запускает случайный эффект; звуки тоже глобальные."), false);
