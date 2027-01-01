@@ -1,4 +1,4 @@
-# PrikolCraft 1.3.0 — Minecraft 1.21.1 (Fabric)
+# PrikolCraft 1.3.1 — Minecraft 1.21.11 (Fabric)
 
 Мод сочетает полезные команды, предметы для выживания, безобидные приколы и многосекундные анимации частиц.
 
@@ -28,9 +28,9 @@
 
 ## Требования
 
-- Minecraft Java Edition 1.21.1
+- Minecraft Java Edition 1.21.11
 - Fabric Loader
-- Fabric API для 1.21.1
+- Fabric API для 1.21.11
 - Java 21 для сборки
 
 GitHub Actions автоматически собирает JAR и публикует его в Releases после отправки исходников в `main`.
