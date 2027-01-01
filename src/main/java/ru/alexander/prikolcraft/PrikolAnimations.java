@@ -138,7 +138,8 @@ public final class PrikolAnimations {
             if (age % 40 == 0) {
                 world.spawnParticles(ParticleTypes.FIREWORK, x, y + 2.0, z,
                         22, 0.85, 0.35, 0.85, 0.08);
-                world.spawnParticles(ParticleTypes.FLASH, x, y + 2.0, z, 1, 0, 0, 0, 0);
+                world.spawnParticles(ParticleTypes.POOF, x, y + 2.0, z,
+                        8, 0.22, 0.12, 0.22, 0.04);
             }
 
             // Finish with a bright outward burst.
@@ -171,7 +172,8 @@ public final class PrikolAnimations {
                         0.08, 0.04, 0.08, 0.015);
             }
             if (age == 8 || age == 38 || age == 68) {
-                world.spawnParticles(ParticleTypes.FLASH, x, y + 0.8, z, 1, 0, 0, 0, 0);
+                world.spawnParticles(ParticleTypes.POOF, x, y + 0.8, z,
+                        10, 0.25, 0.18, 0.25, 0.06);
                 world.spawnParticles(ParticleTypes.POOF, x, y + 0.5, z,
                         18, 0.45, 0.35, 0.45, 0.08);
             }
